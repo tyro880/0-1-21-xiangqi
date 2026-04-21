@@ -5,18 +5,33 @@ const Game = (function() {
     let validMoves = [];
     let gameMode = 'pvp';
     let aiDifficulty = 'normal';
+    let playerSide = 'red';
     let isGameOver = false;
     let moveHistory = [];
     let undoCount = { red: 3, black: 3 };
     let redTimer = 600;
     let blackTimer = 600;
+    let redMoveTimer = 60;
+    let blackMoveTimer = 60;
     let timerInterval = null;
     let notationList = [];
     let animationDuration = 300;
+    let totalTime = 10;
+    let moveTime = 60;
 
     const CELL_SIZE = 60;
     const PIECE_SIZE = 54;
     const PIECE_OFFSET = (CELL_SIZE - PIECE_SIZE) / 2;
+
+    function isPlayerTurn() {
+        if (gameMode === 'pvp') return true;
+        if (gameMode === 'watch') return false;
+        if (playerSide === 'red') {
+            return currentTurn === true;
+        } else {
+            return currentTurn === false;
+        }
+    }
 
     function initGame() {
         board = Rules.cloneBoard(Rules.INITIAL_BOARD);
@@ -26,8 +41,16 @@ const Game = (function() {
         isGameOver = false;
         moveHistory = [];
         undoCount = { red: 3, black: 3 };
-        redTimer = 600;
-        blackTimer = 600;
+        
+        const settings = Menu.getSettings();
+        totalTime = settings.totalTime || 10;
+        moveTime = settings.moveTime || 60;
+        
+        redTimer = totalTime * 60;
+        blackTimer = totalTime * 60;
+        redMoveTimer = moveTime;
+        blackMoveTimer = moveTime;
+        
         notationList = [];
 
         updateAnimationSpeed();
@@ -39,14 +62,19 @@ const Game = (function() {
         animationDuration = speeds[settings.animationSpeed] || 300;
     }
 
-    function startGame(mode, difficulty) {
+    function startGame(mode, difficulty, side = 'red') {
         gameMode = mode;
         aiDifficulty = difficulty || 'normal';
+        playerSide = side;
         initGame();
         renderBoard();
         startTimer();
         updateUI();
         applyBoardStyle();
+        
+        if (gameMode === 'ai' && playerSide === 'black') {
+            setTimeout(makeAIMove, 500);
+        }
     }
 
     function applyBoardStyle() {
@@ -107,7 +135,7 @@ const Game = (function() {
         const piece = board[row][col];
         if (!piece) return;
 
-        if (gameMode === 'ai' && !currentTurn) return;
+        if (gameMode === 'ai' && !isPlayerTurn()) return;
         if (gameMode === 'watch') return;
 
         if (Rules.isRed(piece) !== currentTurn) {
@@ -117,13 +145,23 @@ const Game = (function() {
             return;
         }
 
+        if (gameMode === 'ai') {
+            const pieceSide = Rules.isRed(piece) ? 'red' : 'black';
+            if (pieceSide !== playerSide) {
+                if (selectedPiece) {
+                    onCellClick(row, col);
+                }
+                return;
+            }
+        }
+
         clearSelection();
         selectPiece(row, col);
     }
 
     function onCellClick(row, col) {
         if (isGameOver) return;
-        if (gameMode === 'ai' && !currentTurn) return;
+        if (gameMode === 'ai' && !isPlayerTurn()) return;
         if (gameMode === 'watch') return;
 
         if (!selectedPiece) return;
@@ -229,6 +267,7 @@ const Game = (function() {
 
         clearSelection();
         currentTurn = !currentTurn;
+        resetMoveTimer();
         updateUI();
 
         checkGameEnd(piece);
@@ -339,8 +378,13 @@ const Game = (function() {
             redName.textContent = '红方';
             blackName.textContent = '黑方';
         } else if (gameMode === 'ai') {
-            redName.textContent = '你 (红)';
-            blackName.textContent = 'AI (黑)';
+            if (playerSide === 'red') {
+                redName.textContent = '你 (红)';
+                blackName.textContent = 'AI (黑)';
+            } else {
+                redName.textContent = 'AI (红)';
+                blackName.textContent = '你 (黑)';
+            }
         } else {
             redName.textContent = 'AI (红)';
             blackName.textContent = 'AI (黑)';
@@ -355,7 +399,8 @@ const Game = (function() {
             
             if (currentTurn) {
                 redTimer--;
-                if (redTimer <= 0) {
+                redMoveTimer--;
+                if (redTimer <= 0 || redMoveTimer <= 0) {
                     isGameOver = true;
                     stopTimer();
                     showGameOver(false);
@@ -363,7 +408,8 @@ const Game = (function() {
                 }
             } else {
                 blackTimer--;
-                if (blackTimer <= 0) {
+                blackMoveTimer--;
+                if (blackTimer <= 0 || blackMoveTimer <= 0) {
                     isGameOver = true;
                     stopTimer();
                     showGameOver(true);
@@ -373,6 +419,14 @@ const Game = (function() {
             
             updateTimers();
         }, 1000);
+    }
+    
+    function resetMoveTimer() {
+        if (currentTurn) {
+            redMoveTimer = moveTime;
+        } else {
+            blackMoveTimer = moveTime;
+        }
     }
 
     function stopTimer() {

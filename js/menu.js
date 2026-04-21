@@ -2,8 +2,20 @@ const Menu = (function() {
     let settings = {
         sound: true,
         boardStyle: 'wood',
-        animationSpeed: 1
+        animationSpeed: 1,
+        totalTime: 10,
+        moveTime: 60
     };
+
+    let selectedSide = 'red';
+
+    function formatTimeDisplay(seconds) {
+        if (seconds >= 60) {
+            const mins = seconds / 60;
+            return mins + (mins === 1 ? '分钟' : '分钟');
+        }
+        return seconds + '秒';
+    }
 
     function loadSettings() {
         const saved = localStorage.getItem('xiangqi_settings');
@@ -45,6 +57,30 @@ const Menu = (function() {
         if (speedSlider) {
             speedSlider.value = settings.animationSpeed;
         }
+
+        const totalTimeSlider = document.getElementById('total-time');
+        const totalTimeValue = document.getElementById('total-time-value');
+        if (totalTimeSlider && totalTimeValue) {
+            totalTimeSlider.value = settings.totalTime;
+            totalTimeValue.textContent = settings.totalTime + '分钟';
+        }
+
+        const moveTimeSlider = document.getElementById('move-time');
+        const moveTimeValue = document.getElementById('move-time-value');
+        if (moveTimeSlider && moveTimeValue) {
+            moveTimeSlider.value = settings.moveTime;
+            moveTimeValue.textContent = formatTimeDisplay(settings.moveTime);
+        }
+
+        const sideOptions = document.querySelectorAll('.side-option');
+        sideOptions.forEach(option => {
+            const side = option.dataset.side;
+            if (side === selectedSide) {
+                option.classList.add('active');
+            } else {
+                option.classList.remove('active');
+            }
+        });
     }
 
     function showPage(pageId) {
@@ -79,8 +115,17 @@ const Menu = (function() {
         difficultyBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 const level = btn.dataset.level;
-                Game.startGame('ai', level);
+                Game.startGame('ai', level, selectedSide);
                 showPage('game-page');
+            });
+        });
+
+        const sideOptions = document.querySelectorAll('.side-option');
+        sideOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                sideOptions.forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+                selectedSide = option.dataset.side;
             });
         });
 
@@ -122,6 +167,22 @@ const Menu = (function() {
         const speedSlider = document.getElementById('animation-speed');
         speedSlider.addEventListener('input', () => {
             settings.animationSpeed = parseInt(speedSlider.value);
+            saveSettings();
+        });
+
+        const totalTimeSlider = document.getElementById('total-time');
+        const totalTimeValue = document.getElementById('total-time-value');
+        totalTimeSlider.addEventListener('input', () => {
+            settings.totalTime = parseInt(totalTimeSlider.value);
+            totalTimeValue.textContent = settings.totalTime + '分钟';
+            saveSettings();
+        });
+
+        const moveTimeSlider = document.getElementById('move-time');
+        const moveTimeValue = document.getElementById('move-time-value');
+        moveTimeSlider.addEventListener('input', () => {
+            settings.moveTime = parseInt(moveTimeSlider.value);
+            moveTimeValue.textContent = formatTimeDisplay(settings.moveTime);
             saveSettings();
         });
     }

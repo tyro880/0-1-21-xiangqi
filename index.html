@@ -63,6 +63,24 @@
                 </button>
             </div>
             
+            <div class="side-selection">
+                <div class="setting-item">
+                    <label>选择执子</label>
+                    <div class="setting-control">
+                        <div class="side-options">
+                            <div class="side-option active" data-side="red">
+                                <div class="side-preview red-preview"></div>
+                                <span>执红</span>
+                            </div>
+                            <div class="side-option" data-side="black">
+                                <div class="side-preview black-preview"></div>
+                                <span>执黑</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
             <button class="back-btn" id="btn-back-difficulty">← 返回主菜单</button>
         </div>
     </div>
@@ -114,6 +132,26 @@
                                 <span>中</span>
                                 <span>快</span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label>单局总时间</label>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="total-time" min="10" max="60" value="10" step="5">
+                            <div class="time-value" id="total-time-value">10分钟</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label>每步限时</label>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="move-time" min="10" max="300" value="60" step="10">
+                            <div class="time-value" id="move-time-value">1分钟</div>
                         </div>
                     </div>
                 </div>
