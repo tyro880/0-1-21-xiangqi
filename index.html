@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国象棋</title>
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <!-- 主菜单页面 -->
+    <div id="menu-page" class="page active">
+        <div class="menu-container">
+            <div class="game-title">
+                <h1>中国象棋</h1>
+                <p>楚河汉界，对弈天下</p>
+            </div>
+            
+            <div class="menu-buttons">
+                <button class="menu-btn" id="btn-ai">
+                    <span class="btn-icon">🤖</span>
+                    <span>人机对战</span>
+                </button>
+                <button class="menu-btn" id="btn-pvp">
+                    <span class="btn-icon">👥</span>
+                    <span>双人对弈</span>
+                </button>
+                <button class="menu-btn" id="btn-watch">
+                    <span class="btn-icon">👁️</span>
+                    <span>观战模式</span>
+                </button>
+            </div>
+            
+            <div class="menu-footer">
+                <button class="footer-btn" id="btn-settings">⚙️ 设置</button>
+                <button class="footer-btn" id="btn-rules">📖 规则说明</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 难度选择页面 -->
+    <div id="difficulty-page" class="page">
+        <div class="menu-container">
+            <div class="page-title">
+                <h2>选择难度</h2>
+            </div>
+            
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn" data-level="easy">
+                    <div class="diff-icon">😊</div>
+                    <div class="diff-name">简单</div>
+                    <div class="diff-desc">适合新手入门</div>
+                </button>
+                <button class="difficulty-btn" data-level="normal">
+                    <div class="diff-icon">😐</div>
+                    <div class="diff-name">普通</div>
+                    <div class="diff-desc">需要一定棋力</div>
+                </button>
+                <button class="difficulty-btn" data-level="hard">
+                    <div class="diff-icon">😈</div>
+                    <div class="diff-name">困难</div>
+                    <div class="diff-desc">挑战高难度AI</div>
+                </button>
+            </div>
+            
+            <button class="back-btn" id="btn-back-difficulty">← 返回主菜单</button>
+        </div>
+    </div>
+
+    <!-- 设置页面 -->
+    <div id="settings-page" class="page">
+        <div class="menu-container">
+            <div class="page-title">
+                <h2>游戏设置</h2>
+            </div>
+            
+            <div class="settings-list">
+                <div class="setting-item">
+                    <label>音效开关</label>
+                    <div class="setting-control">
+                        <div class="toggle" id="toggle-sound">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label>棋盘风格</label>
+                    <div class="setting-control">
+                        <div class="style-options">
+                            <div class="style-option active" data-style="wood">
+                                <div class="style-preview wood-preview"></div>
+                                <span>木纹</span>
+                            </div>
+                            <div class="style-option" data-style="stone">
+                                <div class="style-preview stone-preview"></div>
+                                <span>青石</span>
+                            </div>
+                            <div class="style-option" data-style="simple">
+                                <div class="style-preview simple-preview"></div>
+                                <span>简约</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <label>动画速度</label>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="animation-speed" min="0" max="2" value="1" step="1">
+                            <div class="speed-labels">
+                                <span>慢</span>
+                                <span>中</span>
+                                <span>快</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="back-btn" id="btn-back-settings">← 返回主菜单</button>
+        </div>
+    </div>
+
+    <!-- 规则说明页面 -->
+    <div id="rules-page" class="page">
+        <div class="menu-container scrollable">
+            <div class="page-title">
+                <h2>规则说明</h2>
+            </div>
+            
+            <div class="rules-content">
+                <div class="rule-section">
+                    <h3>棋盘与棋子</h3>
+                    <p>棋盘由9条竖线和10条横线交叉组成，中间空白地带为"楚河汉界"。棋子共32枚，红黑各16枚。</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h3>棋子走法</h3>
+                    <ul>
+                        <li><strong>帅/将：</strong>每步只能走一格，横竖均可，只能在九宫格内活动。</li>
+                        <li><strong>仕/士：</strong>每步斜走一格，只能在九宫格内活动。</li>
+                        <li><strong>相/象：</strong>走"田"字，不能过河，田字中心有子则被"塞眼"不能走。</li>
+                        <li><strong>马：</strong>走"日"字，紧靠马的一点有子则被"蹩腿"不能走。</li>
+                        <li><strong>车：</strong>横竖直走，不限格数，无子阻挡。</li>
+                        <li><strong>炮：</strong>横竖直走，无子阻挡；吃子需隔一个子。</li>
+                        <li><strong>兵/卒：</strong>每步走一格，未过河只能前进，过河后可横走。</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-section">
+                    <h3>胜负判定</h3>
+                    <p>将/帅被吃掉则输。被困毙（无子可走）也判输。双方协商可和棋。</p>
+                </div>
+                
+                <div class="rule-section">
+                    <h3>特殊规则</h3>
+                    <ul>
+                        <li><strong>将军：</strong>攻击对方将帅时需"将军"提示。</li>
+                        <li><strong>飞将：</strong>将帅不能在同一直线上直接对面。</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="back-btn" id="btn-back-rules">← 返回主菜单</button>
+        </div>
+    </div>
+
+    <!-- 对局页面 -->
+    <div id="game-page" class="page">
+        <div class="game-header">
+            <div class="player-info">
+                <div class="player red">
+                    <div class="player-color red-color"></div>
+                    <span class="player-name" id="red-player-name">红方</span>
+                    <div class="timer" id="red-timer">10:00</div>
+                </div>
+                <div class="turn-indicator" id="turn-indicator">
+                    <span id="turn-text">红方回合</span>
+                </div>
+                <div class="player black">
+                    <div class="player-color black-color"></div>
+                    <span class="player-name" id="black-player-name">黑方</span>
+                    <div class="timer" id="black-timer">10:00</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-board-container">
+            <div class="game-board" id="game-board">
+                <div class="board-bg"></div>
+                <div class="board-grid" id="board-grid"></div>
+                <div class="pieces-container" id="pieces-container"></div>
+                <div class="move-indicator" id="move-indicator"></div>
+            </div>
+        </div>
+        
+        <div class="game-footer">
+            <div class="notation-container">
+                <div class="notation-label">棋谱记录</div>
+                <div class="notation-list" id="notation-list"></div>
+            </div>
+            <div class="game-controls">
+                <button class="control-btn" id="btn-undo">
+                    <span>悔棋</span>
+                    <span class="undo-count" id="undo-count-red">3</span>
+                </button>
+                <button class="control-btn" id="btn-restart">
+                    <span>重来</span>
+                </button>
+                <button class="control-btn" id="btn-quit">
+                    <span>退出</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 胜负弹窗 -->
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="game-over-title">游戏结束</h2>
+            <p id="game-over-message">红方获胜！</p>
+            <div class="modal-buttons">
+                <button class="modal-btn" id="btn-play-again">再来一局</button>
+                <button class="modal-btn" id="btn-back-to-menu">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 将军提示 -->
+    <div id="check-alert" class="check-alert hidden">
+        <span>将军！</span>
+    </div>
+
+    <script src="js/rules.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>
