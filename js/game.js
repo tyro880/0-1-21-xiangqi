@@ -94,8 +94,8 @@ const Game = (function() {
             for (let c = 0; c < 9; c++) {
                 const cell = document.createElement('div');
                 cell.className = 'grid-cell';
-                cell.style.left = c * CELL_SIZE + 'px';
-                cell.style.top = r * CELL_SIZE + 'px';
+                cell.style.left = c * CELL_SIZE - CELL_SIZE / 2 + 'px';
+                cell.style.top = r * CELL_SIZE - CELL_SIZE / 2 + 'px';
                 cell.dataset.row = r;
                 cell.dataset.col = c;
                 cell.addEventListener('click', () => onCellClick(r, c));
@@ -117,8 +117,8 @@ const Game = (function() {
         const pieceEl = document.createElement('div');
         pieceEl.className = 'piece ' + (Rules.isRed(piece) ? 'red' : 'black');
         pieceEl.textContent = Rules.PIECES[piece];
-        pieceEl.style.left = col * CELL_SIZE + PIECE_OFFSET + 'px';
-        pieceEl.style.top = row * CELL_SIZE + PIECE_OFFSET + 'px';
+        pieceEl.style.left = col * CELL_SIZE - PIECE_SIZE / 2 + 'px';
+        pieceEl.style.top = row * CELL_SIZE - PIECE_SIZE / 2 + 'px';
         pieceEl.dataset.row = row;
         pieceEl.dataset.col = col;
         pieceEl.dataset.piece = piece;
@@ -132,33 +132,34 @@ const Game = (function() {
     function onPieceClick(row, col) {
         if (isGameOver) return;
         
-        const piece = board[row][col];
-        if (!piece) return;
+        const clickedPiece = board[row][col];
+        if (!clickedPiece) return;
 
         if (gameMode === 'watch') return;
 
-        const pieceIsRed = Rules.isRed(piece);
-        const isMyPiece = gameMode === 'pvp' 
-            ? (pieceIsRed === currentTurn)
-            : (pieceIsRed === (playerSide === 'red'));
+        const clickedIsRed = Rules.isRed(clickedPiece);
+        
+        if (gameMode === 'ai' && !isPlayerTurn()) return;
 
         if (!selectedPiece) {
-            if (isMyPiece && pieceIsRed === currentTurn) {
+            if (clickedIsRed === currentTurn) {
+                if (gameMode === 'pvp' || (clickedIsRed === (playerSide === 'red'))) {
+                    selectPiece(row, col);
+                }
+            }
+            return;
+        }
+
+        if (clickedIsRed === currentTurn) {
+            if (gameMode === 'pvp' || (clickedIsRed === (playerSide === 'red'))) {
+                clearSelection();
                 selectPiece(row, col);
             }
             return;
         }
 
-        if (isMyPiece && pieceIsRed === currentTurn) {
-            clearSelection();
-            selectPiece(row, col);
-            return;
-        }
-
-        if (gameMode === 'ai' && !isPlayerTurn()) return;
-
-        const isValid = validMoves.some(m => m.row === row && m.col === col);
-        if (isValid) {
+        const isValidMove = validMoves.some(m => m.row === row && m.col === col);
+        if (isValidMove) {
             movePiece(selectedPiece.row, selectedPiece.col, row, col);
         } else {
             clearSelection();
@@ -257,8 +258,8 @@ const Game = (function() {
         if (pieceEl) {
             pieceEl.classList.add('moving');
             pieceEl.style.transition = `all ${animationDuration}ms ease-in-out`;
-            pieceEl.style.left = toCol * CELL_SIZE + PIECE_OFFSET + 'px';
-            pieceEl.style.top = toRow * CELL_SIZE + PIECE_OFFSET + 'px';
+            pieceEl.style.left = toCol * CELL_SIZE - PIECE_SIZE / 2 + 'px';
+            pieceEl.style.top = toRow * CELL_SIZE - PIECE_SIZE / 2 + 'px';
             pieceEl.dataset.row = toRow;
             pieceEl.dataset.col = toCol;
 
