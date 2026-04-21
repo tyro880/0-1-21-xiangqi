@@ -9,287 +9,92 @@ const AI = (function() {
         'P': 10, 'p': -10
     };
 
-    const POSITION_BONUS = {
-        'P': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [3, 3, 3, 3, 3, 3, 3, 3, 3],
-            [8, 8, 8, 8, 8, 8, 8, 8, 8],
-            [8, 8, 8, 8, 8, 8, 8, 8, 8],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'p': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [-8, -8, -8, -8, -8, -8, -8, -8, -8],
-            [-8, -8, -8, -8, -8, -8, -8, -8, -8],
-            [-3, -3, -3, -3, -3, -3, -3, -3, -3],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'C': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'N': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'R': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'A': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 2, 0, 2, 0, 0, 0]
-        ],
-        'a': [
-            [0, 0, 0, -2, 0, -2, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'B': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [2, 0, 0, 0, 2, 0, 0, 0, 2]
-        ],
-        'b': [
-            [-2, 0, 0, 0, -2, 0, 0, 0, -2],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ],
-        'K': [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 1, 1, 1, 0, 0, 0],
-            [0, 0, 0, 1, 2, 1, 0, 0, 0]
-        ],
-        'k': [
-            [0, 0, 0, -1, -2, -1, 0, 0, 0],
-            [0, 0, 0, -1, -1, -1, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-        ]
-    };
-
-    function evaluateBoard(board) {
-        let score = 0;
-        
-        for (let r = 0; r < 10; r++) {
-            for (let c = 0; c < 9; c++) {
-                const piece = board[r][c];
-                if (piece) {
-                    score += PIECE_VALUES[piece] || 0;
-                    const posBonus = POSITION_BONUS[piece];
-                    if (posBonus && posBonus[r]) {
-                        score += posBonus[r][c] || 0;
-                    }
-                }
-            }
-        }
-        
-        if (Rules.isInCheck(board, true)) {
-            score -= 50;
-        }
-        if (Rules.isInCheck(board, false)) {
-            score += 50;
-        }
-        
-        return score;
-    }
-
-    function minimax(board, depth, alpha, beta, isMaximizing, isRedTurn) {
-        if (depth === 0) {
-            return { score: evaluateBoard(board) };
-        }
-
-        const moves = Rules.getAllLegalMoves(board, isRedTurn);
-        
-        if (moves.length === 0) {
-            if (Rules.isInCheck(board, isRedTurn)) {
-                return { score: isMaximizing ? -100000 + (10 - depth) : 100000 - (10 - depth) };
-            }
-            return { score: 0 };
-        }
-
-        let bestMove = null;
-
-        if (isMaximizing) {
-            let maxScore = -Infinity;
-            for (const move of moves) {
-                const newBoard = Rules.cloneBoard(board);
-                newBoard[move.to.row][move.to.col] = newBoard[move.from.row][move.from.col];
-                newBoard[move.from.row][move.from.col] = null;
-                
-                const result = minimax(newBoard, depth - 1, alpha, beta, false, !isRedTurn);
-                const score = result.score;
-                
-                if (score > maxScore) {
-                    maxScore = score;
-                    bestMove = move;
-                }
-                
-                alpha = Math.max(alpha, score);
-                if (beta <= alpha) {
-                    break;
-                }
-            }
-            return { score: maxScore, move: bestMove };
-        } else {
-            let minScore = Infinity;
-            for (const move of moves) {
-                const newBoard = Rules.cloneBoard(board);
-                newBoard[move.to.row][move.to.col] = newBoard[move.from.row][move.from.col];
-                newBoard[move.from.row][move.from.col] = null;
-                
-                const result = minimax(newBoard, depth - 1, alpha, beta, true, !isRedTurn);
-                const score = result.score;
-                
-                if (score < minScore) {
-                    minScore = score;
-                    bestMove = move;
-                }
-                
-                beta = Math.min(beta, score);
-                if (beta <= alpha) {
-                    break;
-                }
-            }
-            return { score: minScore, move: bestMove };
-        }
-    }
-
     function getRandomMove(board, isRedTurn) {
         const moves = Rules.getAllLegalMoves(board, isRedTurn);
         if (moves.length === 0) return null;
-        
-        const checkMoves = moves.filter(m => {
-            const newBoard = Rules.cloneBoard(board);
-            newBoard[m.to.row][m.to.col] = newBoard[m.from.row][m.from.col];
-            newBoard[m.from.row][m.from.col] = null;
-            return Rules.isInCheck(newBoard, !isRedTurn);
-        });
-        
-        if (checkMoves.length > 0 && Math.random() > 0.5) {
-            return checkMoves[Math.floor(Math.random() * checkMoves.length)];
-        }
-        
         return moves[Math.floor(Math.random() * moves.length)];
     }
 
-    function getEasyMove(board, isRedTurn) {
-        return getRandomMove(board, isRedTurn);
-    }
+    function getSmartRandomMove(board, isRedTurn, difficulty) {
+        const moves = Rules.getAllLegalMoves(board, isRedTurn);
+        if (moves.length === 0) return null;
 
-    function getNormalMove(board, isRedTurn) {
-        if (Math.random() < 0.3) {
+        const captureMoves = [];
+        const checkMoves = [];
+        const goodMoves = [];
+
+        for (const move of moves) {
+            const targetPiece = board[move.to.row][move.to.col];
+            if (targetPiece) {
+                captureMoves.push(move);
+            }
+
+            const newBoard = Rules.cloneBoard(board);
+            newBoard[move.to.row][move.to.col] = newBoard[move.from.row][move.from.col];
+            newBoard[move.from.row][move.from.col] = null;
+            
+            if (Rules.isInCheck(newBoard, !isRedTurn)) {
+                checkMoves.push(move);
+            }
+        }
+
+        if (difficulty === 'easy') {
+            if (Math.random() < 0.3 && captureMoves.length > 0) {
+                return captureMoves[Math.floor(Math.random() * captureMoves.length)];
+            }
             return getRandomMove(board, isRedTurn);
         }
-        
-        const result = minimax(board, 2, -Infinity, Infinity, isRedTurn, isRedTurn);
-        if (result.move) {
-            return result.move;
-        }
-        
-        return getRandomMove(board, isRedTurn);
-    }
 
-    function getHardMove(board, isRedTurn) {
-        const result = minimax(board, 4, -Infinity, Infinity, isRedTurn, isRedTurn);
-        if (result.move) {
-            return result.move;
+        if (difficulty === 'normal') {
+            if (checkMoves.length > 0 && Math.random() < 0.7) {
+                return checkMoves[Math.floor(Math.random() * checkMoves.length)];
+            }
+            if (captureMoves.length > 0 && Math.random() < 0.6) {
+                return captureMoves[Math.floor(Math.random() * captureMoves.length)];
+            }
+            return getRandomMove(board, isRedTurn);
         }
-        
+
+        if (difficulty === 'hard') {
+            if (checkMoves.length > 0) {
+                return checkMoves[Math.floor(Math.random() * checkMoves.length)];
+            }
+            
+            if (captureMoves.length > 0) {
+                let bestCapture = captureMoves[0];
+                let bestValue = 0;
+                for (const move of captureMoves) {
+                    const target = board[move.to.row][move.to.col];
+                    const value = Math.abs(PIECE_VALUES[target] || 0);
+                    if (value > bestValue) {
+                        bestValue = value;
+                        bestCapture = move;
+                    }
+                }
+                if (bestValue > 0) {
+                    return bestCapture;
+                }
+            }
+
+            const centerMoves = moves.filter(m => {
+                return m.to.col >= 2 && m.to.col <= 6 && m.to.row >= 2 && m.to.row <= 7;
+            });
+            
+            if (centerMoves.length > 0 && Math.random() < 0.7) {
+                return centerMoves[Math.floor(Math.random() * centerMoves.length)];
+            }
+
+            return getRandomMove(board, isRedTurn);
+        }
+
         return getRandomMove(board, isRedTurn);
     }
 
     function getBestMove(board, isRedTurn, difficulty) {
-        switch (difficulty) {
-            case 'easy':
-                return getEasyMove(board, isRedTurn);
-            case 'normal':
-                return getNormalMove(board, isRedTurn);
-            case 'hard':
-                return getHardMove(board, isRedTurn);
-            default:
-                return getEasyMove(board, isRedTurn);
-        }
+        return getSmartRandomMove(board, isRedTurn, difficulty);
     }
 
     return {
-        getBestMove,
-        evaluateBoard
+        getBestMove
     };
 })();

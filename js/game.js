@@ -135,34 +135,40 @@ const Game = (function() {
         const piece = board[row][col];
         if (!piece) return;
 
-        if (gameMode === 'ai' && !isPlayerTurn()) return;
         if (gameMode === 'watch') return;
 
-        if (Rules.isRed(piece) !== currentTurn) {
-            if (selectedPiece) {
-                onCellClick(row, col);
+        const pieceIsRed = Rules.isRed(piece);
+        const isMyPiece = gameMode === 'pvp' 
+            ? (pieceIsRed === currentTurn)
+            : (pieceIsRed === (playerSide === 'red'));
+
+        if (!selectedPiece) {
+            if (isMyPiece && pieceIsRed === currentTurn) {
+                selectPiece(row, col);
             }
             return;
         }
 
-        if (gameMode === 'ai') {
-            const pieceSide = Rules.isRed(piece) ? 'red' : 'black';
-            if (pieceSide !== playerSide) {
-                if (selectedPiece) {
-                    onCellClick(row, col);
-                }
-                return;
-            }
+        if (isMyPiece && pieceIsRed === currentTurn) {
+            clearSelection();
+            selectPiece(row, col);
+            return;
         }
 
-        clearSelection();
-        selectPiece(row, col);
+        if (gameMode === 'ai' && !isPlayerTurn()) return;
+
+        const isValid = validMoves.some(m => m.row === row && m.col === col);
+        if (isValid) {
+            movePiece(selectedPiece.row, selectedPiece.col, row, col);
+        } else {
+            clearSelection();
+        }
     }
 
     function onCellClick(row, col) {
         if (isGameOver) return;
-        if (gameMode === 'ai' && !isPlayerTurn()) return;
         if (gameMode === 'watch') return;
+        if (gameMode === 'ai' && !isPlayerTurn()) return;
 
         if (!selectedPiece) return;
 
